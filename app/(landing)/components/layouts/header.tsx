@@ -12,7 +12,7 @@ const Header = () =>{
     return (
         <header>
             <div className="container flex justify-between gap-10 mx-auto py-7">
-                <Link href="/landing">
+                <Link href="/">
                 <Image 
                     src="/images/logo.svg"
                     alt="sporton logo"

@@ -63,7 +63,7 @@ const ProductSection = () => {
             <h1><span className="text-secondary text-primary">OUR</span> PRODUCTS</h1>
             <div className="grid grid-cols-4 gap-5 mt-10">
                 {ProductList.map((product, index) => (
-                    <Link href={`/landing/products/${product.name}`}
+                    <Link href={`/products/${product.name}`}
                     key={index}
                     className="p-1.5 bg-white hover:drop-shadow-lg rounded-lg duration-300">
                         <div className="bg-primary-Light aspect-square w-full flex justify-center items-center bg-primary-light relative">

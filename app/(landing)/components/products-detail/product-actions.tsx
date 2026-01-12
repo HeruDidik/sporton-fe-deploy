@@ -32,7 +32,7 @@ function ProductActions() {
             <Button className="px-20 w-full">
                 <MdOutlineShoppingCartCheckout size={24} />Add to Cart
             </Button>
-            <Button variant="dark" className="px-20 w-full" onClick={() => push('/landing/checkout')}>
+            <Button variant="dark" className="px-20 w-full" onClick={() => push('/checkout')}>
                 Checkout Now<FaArrowRight size={24} />
             </Button>
         </div>

@@ -1,4 +1,4 @@
-import PaymentOptions from "@/app/landing/components/payment/payment-options";
+import PaymentOptions from "@/app/(landing)/components/payment/payment-options";
 import PaymentSteps from "../components/payment/payment-steps";
 
 const Payment = () => {

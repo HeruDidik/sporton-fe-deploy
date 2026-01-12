@@ -12,7 +12,7 @@ const PaymentSteps = () => {
     const  { push } = useRouter();
 
     const goToOrderStatus = () => {
-        push('/landing/order-status/order-submited');
+        push('/order-status/order-submited');
     }
 
     return <CardWidthHeader title="Payment Steps">
