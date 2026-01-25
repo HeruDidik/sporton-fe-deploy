@@ -4,44 +4,19 @@ import Button from "./button";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { FaArrowRight } from "react-icons/fa";
 import { useRouter } from "next/dist/client/components/navigation";
+import { useCartStore } from "@/app/hooks/use-cart-store";
+import { getImageUrl } from "@/app/lib/api";
 
-export const CardList = [
-    {
-        name: "SportsOn Hyperfast Shoes",
-        category: "Running",
-        price: 400000,
-        qty: 1,
-        imgUrl: "/product-1.svg",
-    },
-    {
-        name: "SportsOn Hyperfast Shoes",
-        category: "Running",
-        price: 400000,
-        qty: 1,
-        imgUrl: "/product-2.svg",
-    },
-    {
-        name: "SportsOn Hyperfast Shoes",
-        category: "Running",
-        price: 400000,
-        qty: 1,
-        imgUrl: "/product-3.svg",
-    },
-    {
-        name: "SportsOn Hyperfast Shoes",
-        category: "Running",
-        price: 400000,
-        qty: 1,
-        imgUrl: "/product-4.svg",
-    }
-]
 
 
 
 const CardPopup = () => {
 
+
     const { push } = useRouter();
-    const totalPrice = CardList.reduce((total, card) => total + (card.price * card.qty), 0);
+    const {items, removeItem} = useCartStore()
+
+    const totalPrice = items.reduce((total, card) => total + (card.price * card.qty), 0);
     const handleCheckout = () => {
         push('/checkout');
     }
@@ -50,10 +25,10 @@ const CardPopup = () => {
             <div className="p-4 border-b border-gray-200 font-bold text-center">
                 Shopping Cart
             </div>
-            {CardList.map((card, index) => (
+            {items.length ? items.map((card, index) => (
                 <div key={index} className="flex gap-3 p-4 border-b border-gray-200">
                     <div className="bg-primary-light aspect-square w-16 flex justify-center items-center">
-                        <Image src={`/images/products/${card.imgUrl}`} width={63} height={63} alt={card.name} className="aspect-square h-16 object-contain"/>
+                        <Image src={getImageUrl(card.imageUrl)} width={63} height={63} alt={card.name} className="aspect-square h-16 object-contain"/>
                     </div>
                     <div className="self-center">
                         <div className="text-sm font-medium">{card.name}</div>
@@ -62,10 +37,15 @@ const CardPopup = () => {
                             <div className="text-primary">{PriceFormatter(card.price)}</div>
                         </div>
                     </div>
-                <Button size="small" variant="ghost" className="w-7 h-7 p-0! self-center ml-auto"><RiDeleteBin6Line /></Button>
+                <Button size="small" variant="ghost" className="w-7 h-7 p-0! self-center ml-auto" onClick={() => removeItem(card._id)}><RiDeleteBin6Line /></Button>
                     
                 </div>
-            ))}
+            )):(
+                <div className="text-center py-5 opacity-50">
+                    Your Shopping Cart is Empty
+                </div>
+            )}
+
             <div className="border-t border-gray-200 p-4">
                 <div className="flex justify-between font-semibold">
                     <div className="text-sm">Total</div>

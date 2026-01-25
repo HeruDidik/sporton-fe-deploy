@@ -1,26 +1,61 @@
+"use client";
+
+import { useState } from "react";
 import CardWidthHeader from "../ui/card-width-header";
-
-const OrderInformation = () => {
-    return (
-        <CardWidthHeader title="Order Information">
-            <div className="py-5">
-                <div className="input-group">
-                    <label htmlFor="full_name" className="block mb-2 ml-3 font-medium text-sm">Full Name</label>
-                    <input type="text" placeholder="Type your full name" id="full_name"/>
-                </div>
-                <div className="input-group">
-                    <label htmlFor="contact" className="block mb-2 ml-3 font-medium text-sm">Whatsapp Number</label>
-                    <input type="number" placeholder="+62xxxx" id="contact"/>
-                </div>
-                <div className="input-group">
-                    <label htmlFor="shipping_address" className="block mb-2 ml-3 font-medium text-sm">Shipping Address</label>
-                    <textarea placeholder="Example Street, 18, West Jakarta, Indonesia, 66521" id="shipping_address" rows={8}/>
-                </div>
-            </div>
-        </CardWidthHeader>  
-    )
-}
+import { CustomerInfo } from "@/app/hooks/use-cart-store";
 
 
+type TOrderInformation = {
+  formData: CustomerInfo;
+  setFormData: React.Dispatch<React.SetStateAction<CustomerInfo>>;
+};
+
+const OrderInformation = ({ formData, setFormData }: TOrderInformation) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  return (
+    <CardWidthHeader title="Order Information">
+      <div className="p-5">
+        <div className="input-group">
+          <label htmlFor="customerName">Full Name</label>
+          <input
+            type="text"
+            placeholder="Type your full name"
+            id="customerName"
+            name="customerName"
+            value={formData.customerName}
+            onChange={handleInputChange}
+          />
+        </div>
+        <div className="input-group">
+          <label htmlFor="customerContact">Whatsapp Number</label>
+          <input
+            type="number"
+            placeholder="Type your whatsapp number"
+            id="customerContact"
+            name="customerContact"
+            value={formData.customerContact ?? ""}
+            onChange={handleInputChange}
+          />
+        </div>
+        <div className="input-group">
+          <label htmlFor="customerAddress">Shipping Address</label>
+          <textarea
+            placeholder="Type your shipping address"
+            id="customerAddress"
+            name="customerAddress"
+            rows={7}
+            value={formData.customerAddress}
+            onChange={handleInputChange}
+          />
+        </div>
+      </div>
+    </CardWidthHeader>
+  );
+};
 
 export default OrderInformation;
