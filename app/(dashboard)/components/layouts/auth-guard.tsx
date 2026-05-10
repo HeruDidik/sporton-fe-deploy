@@ -5,18 +5,15 @@ import { useEffect, useState } from "react";
 
 const AuthGuard = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
-  const [isLoading, setIsLoading] = useState(true);
+  const [isAuthenticated] = useState(() => !!localStorage.getItem("token"));
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
+    if (!isAuthenticated) {
       router.push("/admin/login");
-    } else {
-      setIsLoading(false);
     }
-  }, [router]);
+  }, [isAuthenticated, router]);
 
-  if (isLoading) {
+  if (!isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>

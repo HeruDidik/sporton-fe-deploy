@@ -28,9 +28,10 @@ const LoginPage = () => {
       if (data.token) {
         router.push("/admin/products");
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const error = err as Error;
       setErrorMessage(
-        err.message || "Something went wrong, please try again later.",
+        error.message || "Something went wrong, please try again later.",
       );
       console.error("Login error", err);
     } finally {
@@ -40,7 +41,7 @@ const LoginPage = () => {
 
   return (
     <main className="bg-[#F7F9FA] w-full min-h-screen flex justify-center items-center">
-      <div className="max-w-136 w-full bg-white rounded-xl border-t-4 border-primary py-12 px-[72px]">
+      <div className="max-w-136 w-full bg-white rounded-xl border-t-4 border-primary py-12 px-18">
         <Image
           src="/images/logo-admin.svg"
           alt="logo admin"

@@ -19,10 +19,7 @@ export const createProduct = async (data: FormData): Promise<Product> => {
   });
 };
 
-export const updateProduct = async (
-  id: string,
-  data: FormData,
-): Promise<Product> => {
+export const updateProduct = async (id: string, data: FormData): Promise<Product> =>{
   return await fetchAPI<Product>(`/products/${id}`, {
     method: "PUT",
     headers: {
@@ -30,7 +27,7 @@ export const updateProduct = async (
     },
     body: data,
   });
-};
+};  
 
 export const deleteProduct = async (id: string): Promise<void> => {
   return await fetchAPI<void>(`/products/${id}`, {
